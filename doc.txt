@@ -1,0 +1,34 @@
+Quand le poids augmente la consommation augmente
+le plus net est la figure 1 avec le poids de la voiture car les points sont plus centrés et moins dispersé que ceux des 2 autres figures.
+il y a 398 voitures et 12 colonnes
+
+import pandas as pd
+cars = pd.read_csv("cars.csv")
+cars["conso_l100km"] = (235.215 / cars["mpg"]).round(2)
+cars = cars.drop(columns=["mpg"])
+
+cars.sort_values("conso_l100km")
+cars_trie = cars.sort_values("conso_l100km")
+eco = cars.sort_values("conso_l100km").head(1)
+gourmande = cars.sort_values("conso_l100km").tail(1)
+print(eco)
+print(gourmande)
+
+import matplotlib.pyplot as plt
+plt.scatter(cars["displacement"], cars["conso_l100km"])
+plt.xlabel("Displacement (cc)")
+plt.ylabel("Consommation (L/100 km)")
+plt.show()
+
+import matplotlib.pyplot as plt
+plt.scatter(cars["horsepower"], cars["conso_l100km"])
+plt.xlabel("Power (ch)")
+plt.ylabel("Consommation (L/100 km)")
+plt.show()
+
+import matplotlib.pyplot as plt
+plt.scatter(cars["weight"], cars["conso_l100km"])
+plt.xlabel("weight (kg)")
+plt.ylabel("Consommation (L/100 km)")
+plt.show()
+
